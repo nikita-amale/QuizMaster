@@ -216,19 +216,34 @@ http://localhost:3000
 
 *The frontend command and port should match the scripts and configuration in your package.json.*
 
-## 📸 Screenshots
+## 📸 Application Screenshots
 
-Application screenshots can be found in the `screenshots/` directory.
+### Login Page
+![Login Page](screenshots/login.png)
 
-Add screenshots of the actual application here:
+### Explore Quizzes
+![Explore Quizzes](screenshots/explore-quizes.png)
 
-- Login Page
-- Admin Dashboard
-- Teacher Dashboard
-- Student Dashboard
-- Quiz Management
-- Quiz Participation
+### Quizzes Page
+![Quizzes Page](screenshots/quizes-page.png)
 
+### Join Quiz
+![Join Quiz](screenshots/joinquiz.png)
+
+### Join Event
+![Join Event](screenshots/join-event.png)
+
+### Events
+![Events](screenshots/events.png)
+
+### Students
+![Students](screenshots/students.png)
+
+### Student Dashboard
+![Student Dashboard](screenshots/students-dashboard.png)
+
+### Teacher Dashboard
+![Teacher Dashboard](screenshots/teacher-dashboard.png)
 ## 🔗 API Documentation
 
 The backend exposes REST APIs through Spring Boot controllers.
