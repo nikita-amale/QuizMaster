@@ -1,4 +1,4 @@
-# Quiz Web App
+# QuizMaster
 
 A full-stack online quiz platform built with **Spring Boot**, **Next.js**, **TypeScript**, **MySQL**, and **JWT authentication**.
 
@@ -664,7 +664,7 @@ Further work is focused on completing the live quiz submission, result processin
 
 ## 👨‍💻 Author
 
-**Shailesh**
+**Nikita**
 Full-Stack Quiz Web Application
 
 Built with:
