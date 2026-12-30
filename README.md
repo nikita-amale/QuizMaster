@@ -1,470 +1,141 @@
-# QuizMaster
+# QuizMaster – Full Stack Quiz Management System
 
-A full-stack online quiz platform built with **Spring Boot**, **Next.js**, **TypeScript**, **MySQL**, and **JWT authentication**.
+A full-stack Quiz Management Platform built with **Java, Spring Boot, Next.js, React.js, and PostgreSQL**. The application is designed around three user roles: **Admin, Teacher, and Student**, providing a platform for managing quizzes and supporting online assessments.
 
-The application provides separate experiences for **Admin, Teacher, and Student** users. Teachers can create quizzes and conduct live quiz events, while students can explore quizzes, join live events, answer questions, and view results/leaderboards.
+## 🚀 Project Overview
 
----
+QuizMaster is a web-based application that brings quiz management and participation into one platform.
 
-## 🚀 Features
+The application follows a separate frontend and backend architecture, with Spring Boot providing REST APIs and Next.js powering the frontend.
 
-### 🔐 Authentication
+### User Roles
 
-- User registration
-- User login
-- JWT-based authentication
-- Role-based authorization
-- Protected routes
-- Separate access for:
-  - Admin
-  - Teacher
-  - Student
+- **Admin:** Administrative access and platform management.
+- **Teacher:** Teacher-related quiz management functionality.
+- **Student:** Student access and quiz participation functionality.
 
----
+*The available operations for each role depend on the implemented application modules.*
 
-### 👨‍🏫 Teacher Features
-
-Teachers can:
-
-- Create quizzes
-- Edit quizzes
-- Delete quizzes
-- Publish quizzes
-- Save quizzes as drafts
-- Set quiz category
-- Set quiz difficulty
-- Set time limit
-- Set passing score
-- Enable random questions
-- Enable instant results
-- Set quiz visibility:
-  - Public
-  - Private
-- Add multiple-choice questions
-- Set correct answers
-- Set points for each question
-- View their quizzes
-- Create live quiz events
-- Start live events
-- End live events
-- Generate unique event join codes
-- View event participants
-- View event leaderboard
-
----
-
-### 🧑‍🎓 Student Features
-
-Students can:
-
-- Access the student dashboard
-- Explore available quizzes
-- Start quizzes
-- Join live quiz events
-- View upcoming events
-- View live events
-- Answer live quiz questions
-- Navigate between questions
-- Select answers
-- View question progress
-- View leaderboards
-
----
-
-### ⚡ Live Quiz Events
-
-Teachers can create an event from an existing quiz.
-
-Each event contains:
-
-- Event title
-- Quiz
-- Start time
-- Join code
-- Event status
-- Teacher
-- Start/end time
-
-**Event statuses:**
-
-```
-SCHEDULED
-LIVE
-ENDED
-```
-
-When a teacher starts an event, the event becomes `LIVE`.
-
-Students can then join the live event and receive the questions.
-
----
-
-## 🏗️ Project Architecture
-
-The project consists of two main applications:
-
-```
-Quiz Web App
-│
-├── Backend
-│   └── Spring Boot
-│
-└── Frontend
-    └── Next.js + TypeScript
-```
-
----
-
-## 🛠️ Technologies Used
+## 🛠️ Technology Stack
 
 ### Backend
 - Java
 - Spring Boot
-- Spring Security
-- JWT
 - Spring Data JPA
 - Hibernate
-- PostgreSQL
-- Lombok
-- REST API
+- REST APIs
+- Spring Security
+- JWT Authentication
+- Maven
 
 ### Frontend
 - Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- Axios
-- Lucide React
-- React QR Code
+- React.js
+- JavaScript / TypeScript (depending on the application files)
+- HTML
+- CSS
+
+### Database
+- PostgreSQL
 
 ### Development Tools
-- IntelliJ IDEA
+- Eclipse IDE
 - Visual Studio Code
+- Postman
 - Git
 - GitHub
-- Postman
+- Maven
 
----
+## 🏗️ Project Architecture
 
-## 📁 Project Structure
+The application is organized into two main modules:
 
-### Backend
-
-```
-backend/
-└── src/
-    └── main/
-        └── java/
-            └── com/
-                └── shailesh/
-                    └── quizweb/
-                        ├── config/
-                        ├── controller/
-                        ├── dto/
-                        ├── entity/
-                        ├── enums/
-                        ├── repository/
-                        ├── security/
-                        └── service/
-                            └── impl/
-```
-
-**Important backend layers:**
-
-```
-Controller
-    ↓
-Service
-    ↓
-Repository
-    ↓
-Database
-```
-
-### Frontend
-
-```
-frontend/
-└── app/
-    ├── dashboard/
-    ├── events/
-    ├── leaderboard/
-    ├── live/
-    ├── login/
-    ├── manage-students/
-    ├── quizzes/
-    ├── register/
-    ├── settings/
-    │
-    └── student/
-        ├── events/
-        ├── join/
-        ├── leaderboard/
-        ├── play/
-        └── quizzes/
+```text
+QuizMaster/
+│
+├── frontend/
+│   ├── app/
+│   ├── components/
+│   ├── hooks/
+│   ├── lib/
+│   ├── services/
+│   ├── store/
+│   └── public/
+│
+├── quizweb/
+│   ├── src/
+│   │   └── main/
+│   │       ├── java/
+│   │       │   └── com/nikita/quizweb/
+│   │       │       ├── config/
+│   │       │       ├── controller/
+│   │       │       ├── dto/
+│   │       │       ├── entity/
+│   │       │       ├── enums/
+│   │       │       ├── repository/
+│   │       │       ├── security/
+│   │       │       ├── service/
+│   │       │       └── QuizwebApplication.java
+│   │       │
+│   │       └── resources/
+│   │
+│   └── pom.xml
+│
+├── screenshots/
+└── README.md
 ```
 
-Reusable components are stored inside:
+## ⚙️ Backend Architecture
 
-```
-frontend/
-└── components/
-```
+The Spring Boot backend follows a layered architecture:
 
-API services are stored inside:
-
-```
-frontend/
-└── services/
-```
-
----
-
-## 🔑 Authentication
-
-The application uses JWT authentication. After successful login, the frontend stores the JWT token and attaches it to protected API requests.
-
-**Example:**
-
-```
-Authorization: Bearer <JWT_TOKEN>
-```
-
-Protected APIs are separated by role:
-
-```
-/api/admin/**
-/api/teacher/**
-/api/student/**
-```
-
----
-
-## 👥 User Roles
-
-### Admin
-Admin users can access administrative functionality.
-`ROLE_ADMIN`
-
-### Teacher
-Teachers can manage quizzes and conduct live events.
-`ROLE_TEACHER`
-
-### Student
-Students can take quizzes and participate in live events.
-`ROLE_STUDENT`
-
----
-
-## 📝 Quiz Management
-
-A quiz contains information such as:
-
-- Title
-- Description
-- Category
-- Difficulty
-- Time Limit
-- Passing Score
-- Random Questions
-- Instant Results
-- Status
-- Visibility
-- Teacher
-- Created At
-
-**Quiz status:**
-```
-DRAFT
-PUBLISHED
-```
-
-**Quiz visibility:**
-```
-PUBLIC
-PRIVATE
-```
-
----
-
-## ❓ Question Management
-
-Each question contains:
-
-- Question Text
-- Option A
-- Option B
-- Option C
-- Option D
-- Correct Answer
-- Points
-- Quiz
-
-**Example:**
-
-```
-Question: What is the capital of France?
-
-A. Berlin
-B. Madrid
-C. Paris
-D. Rome
-
-Correct Answer: C
-Points: 5
-```
-
-> For student live quiz APIs, the correct answer is intentionally **not** returned to the frontend.
-
----
-
-## 🎯 Student Live Quiz
-
-When a student joins a live event, the application retrieves questions through:
-
-```
-GET /api/student/events/{id}/questions
-```
-
-The student receives:
-
-- Question
-- Option A
-- Option B
-- Option C
-- Option D
-- Points
-
-The `correctAnswer` is **not** exposed to the student. This prevents students from seeing the correct answers through the browser's network requests.
-
----
-
-## 📡 Event APIs
-
-| Action | Endpoint |
+| Layer | Responsibility |
 |---|---|
-| Create Event | `POST /api/teacher/events` |
-| Get Teacher Events | `GET /api/teacher/events` |
-| Start Event | `PUT /api/teacher/events/{id}/start` |
-| End Event | `PUT /api/teacher/events/{id}/end` |
-| Student Events | `GET /api/student/events` |
-| Join Event | `POST /api/student/events/{id}/join` |
-| Student Event Details | `GET /api/student/events/{id}` |
-| Student Questions | `GET /api/student/events/{id}/questions` |
-| Event Leaderboard | `GET /api/teacher/events/{id}/leaderboard` |
+| Controller | Handles incoming REST API requests |
+| Service | Contains business logic |
+| Repository | Handles database operations |
+| Entity | Represents database entities |
+| DTO | Transfers request and response data |
+| Security | Handles application security |
+| Config | Manages application configuration |
+| Enums | Defines predefined application values |
 
----
+## 🔐 Authentication and Security
 
-## 🏆 Leaderboard
+The backend includes a security package and JWT configuration.
 
-The event leaderboard displays student scores. The backend retrieves results using the quiz associated with the event.
+- JWT-based authentication configuration.
+- Token expiration configuration.
+- Separate security-related components.
+- Role-based application structure for Admin, Teacher, and Student.
 
-**Example:**
+## 🗄️ Database Configuration
 
-```
-Leaderboard
+**Database:** PostgreSQL
 
-1. Student A       95
-2. Student B       90
-3. Student C       85
-4. Student D       80
-```
+**Database Name:** `quizwebdb`
 
----
+**Default Port:** `5432`
 
-## 📱 Application Screenshots
-
-Add screenshots to a folder such as:
-
-```
-screenshots/
-```
-
-Recommended structure:
-
-```
-screenshots/
-├── login.png
-├── register.png
-├── student-dashboard.png
-├── teacher-dashboard.png
-├── quiz-list.png
-├── create-quiz.png
-├── quiz-details.png
-├── student-events.png
-├── live-event.png
-├── teacher-live-panel.png
-├── leaderboard.png
-└── student-quiz.png
-```
-
-### 🔐 Login
-![Login](screenshots/login.png)
-
-### 🧑‍🎓 Student Dashboard
-![Student Dashboard](screenshots/students-dashboard.png)
-
-### 👨‍🏫 Teacher Dashboard
-![Teacher Dashboard](screenshots/teacher-dashboard.png)
-
-### 📝 Quizes Page
-![Quiz Creation](screenshots/quizes-page.png)
-
-
-
-### 📅 Student Events
-![Student Events](screenshots/join-event.png)
-
-### ⚡ Explore Quiz
-![Live Quiz](screenshots/explore-quizes.png)
-
-### 🎮 Teacher Live Event Panel
-![Teacher Live Panel](screenshots/events.png)
-
-### Students
-![Leaderboard](screenshots/students.png)
-
----
-
-## ⚙️ Backend Setup
-
-### 1. Clone the Repository
-
-```bash
-git clone <your-github-repository-url>
-```
-
-Move into the backend directory:
-
-```bash
-cd backend
-```
-
-### 2. Configure PostgreSQL
-
-Create a Postgre database:
+Create the database before starting the backend:
 
 ```sql
 CREATE DATABASE quizwebdb;
 ```
 
-Update the Spring Boot database configuration in:
+Configure your database credentials and JWT secret using environment variables rather than committing sensitive credentials to GitHub.
 
-```
-src/main/resources/application.yml
-```
+Example configuration:
 
-**Example:**
-
-```properties
+```yaml
 server:
   port: 8080
 
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/quizwebdb
-    username: postgres
-    password: postgres
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
 
   jpa:
     hibernate:
@@ -472,29 +143,54 @@ spring:
     show-sql: true
 
 jwt:
-  secret: mysecretkeymysecretkeymysecretkey
+  secret: ${JWT_SECRET}
   expiration: 86400000
 ```
 
-### 3. Run the Backend
+## 💻 Installation and Setup
 
-Using Maven:
+### Prerequisites
+
+Make sure you have installed:
+
+- Java JDK
+- Maven
+- Node.js and npm
+- PostgreSQL
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/nikita-amale/QuizMaster.git
+cd QuizMaster
+```
+
+### 2. Start the Backend
+
+Navigate to the backend directory:
+
+```bash
+cd quizweb
+```
+
+Configure your PostgreSQL database and environment variables.
+
+Run the Spring Boot application:
 
 ```bash
 mvn spring-boot:run
 ```
 
-The backend runs on:
+Backend runs at:
 
-```
+```text
 http://localhost:8080
 ```
 
----
+### 3. Start the Frontend
 
-## 💻 Frontend Setup
-
-Move into the frontend directory:
+Open another terminal and navigate to the frontend directory:
 
 ```bash
 cd frontend
@@ -506,170 +202,67 @@ Install dependencies:
 npm install
 ```
 
-Run the development server:
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-The frontend runs on:
+Frontend runs at:
 
-```
+```text
 http://localhost:3000
 ```
 
----
+*The frontend command and port should match the scripts and configuration in your package.json.*
 
-## 🔗 Application URLs
+## 📸 Screenshots
 
-| App | URL |
+Application screenshots can be found in the `screenshots/` directory.
+
+Add screenshots of the actual application here:
+
+- Login Page
+- Admin Dashboard
+- Teacher Dashboard
+- Student Dashboard
+- Quiz Management
+- Quiz Participation
+
+## 🔗 API Documentation
+
+The backend exposes REST APIs through Spring Boot controllers.
+
+API testing can be performed using Postman.
+
+| API Area | Description |
 |---|---|
-| Frontend | http://localhost:3000 |
-| Backend | http://localhost:8080 |
-| Backend API | http://localhost:8080/api |
+| Authentication | User authentication |
+| Admin | Administrative operations |
+| Teacher | Teacher-related operations |
+| Student | Student-related operations |
+| Quiz | Quiz-related operations |
 
----
-
-## 🔄 Application Flow
-
-### Student Quiz Flow
-
-```
-Student Login
-      ↓
-Student Dashboard
-      ↓
-Explore Quizzes
-      ↓
-Select Quiz
-      ↓
-Start Quiz
-      ↓
-Answer Questions
-      ↓
-Submit Quiz
-      ↓
-Result
-```
-
-### Live Event Flow
-
-```
-Teacher Login
-      ↓
-Create Quiz
-      ↓
-Add Questions
-      ↓
-Create Event
-      ↓
-Start Event
-      ↓
-Event becomes LIVE
-      ↓
-Student sees LIVE event
-      ↓
-Student joins event
-      ↓
-Student receives questions
-      ↓
-Student answers questions
-      ↓
-Submit
-      ↓
-Score / Result
-      ↓
-Leaderboard
-```
-
----
-
-## 🔐 Security Considerations
-
-The application uses:
-
-- JWT authentication
-- Spring Security
-- Role-based authorization
-- Protected frontend routes
-- Protected backend APIs
-
-Student question responses do **not** expose `correctAnswer`. The correct answer remains on the backend for evaluation.
-
----
-
-## 🔮 Future Improvements
-
-Planned/improvable features include:
-
-- Real-time WebSocket synchronization
-- Live event countdown timer
-- Automatic event start/end
-- Real-time leaderboard updates
-- Student participant tracking
-- Quiz result analytics
-- Teacher analytics dashboard
-- Question randomization
-- Automatic submission when timer expires
-- Event result history
-- Improved validation and error handling
-- Mobile responsive improvements
-- Deployment to cloud hosting
-
----
+*Refer to the backend controller classes for the exact API endpoints and request formats.*
 
 ## 🧪 Testing
 
-The application can be tested using:
+Postman can be used to test backend REST APIs, including authentication and application operations.
 
-- Browser
-- Postman
-- Spring Boot application logs
-- MySQL database
-- Browser Developer Tools
+## 🔮 Future Enhancements
 
-**Example API testing:**
-
-```
-POST http://localhost:8080/api/auth/login
-
-GET http://localhost:8080/api/student/events
-
-GET http://localhost:8080/api/student/events/{id}/questions
-```
-
----
-
-## 📌 Current Development Status
-
-The application currently contains the core functionality for:
-
-- Authentication
-- Role-based access
-- Quiz management
-- Question management
-- Public/private quizzes
-- Student quiz exploration
-- Teacher event creation
-- Live event management
-- Student event listing
-- Student event joining
-- Live event questions
-- Teacher leaderboard
-- Student live quiz interface
-
-Further work is focused on completing the live quiz submission, result processing, timer synchronization, and real-time event functionality.
-
----
+- Enhanced quiz analytics and reporting.
+- Improved performance and scalability.
+- Additional assessment and quiz-management features.
+- Enhanced user experience and dashboard functionality.
 
 ## 👨‍💻 Author
 
-**Nikita**
-Full-Stack Quiz Web Application
+**Nikita Amale**
 
-Built with:
-- Java + Spring Boot
-- Next.js + TypeScript
-- PostgreSQL
-- Spring Security + JWT
-- Tailwind CSS
+- GitHub: [nikita-amale](https://github.com/nikita-amale)
+- LinkedIn: [Nikita Amale](https://www.linkedin.com/in/nikita-amale-343606251/)
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
